@@ -163,10 +163,8 @@ section { padding-block: var(--s-9); }
 .mq-track i { font-style: normal; font-size: .45em; padding-inline: .2em; }
 .r1 .mq-track { color: #fff; }
 .r2 .mq-track { color: var(--black); animation-direction: reverse; animation-duration: 40s; }
-.r3 .mq-track { color: transparent; -webkit-text-stroke: 2px #fff; animation-duration: 26s; }
-.r3 .mq-track i { color: #fff; -webkit-text-stroke: 0; }
+.mq-track .t { color: transparent; -webkit-text-stroke: 2px #fff; }
 @keyframes mq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .mq-track { animation: none; } }
 
 /* value props */
 .props { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-5); }
@@ -284,3 +282,4 @@ footer { background: var(--band); color: var(--white); padding-block: var(--s-9)
 .signature { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 19px; color: var(--white); }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+/* Τα κινούμενα γράμματα του Next session κινούνται πάντα, και με «μειωμένη κίνηση» στη συσκευή */
