@@ -1,0 +1,128 @@
+/* BURN — i18n.js
+   Οι αγγλικές μεταφράσεις. Τα ελληνικά είναι γραμμένα κατευθείαν στο index.html.
+   Κάθε στοιχείο με data-i18n="κλειδί" παίρνει από εδώ το κείμενό του στα αγγλικά.
+   Για να αλλάξεις ένα αγγλικό κείμενο, άλλαξέ το εδώ. */
+const EN = {
+  'skip': 'Skip to content',
+  'nav.tee': 'The tee',
+  'nav.how': 'How it works',
+  'nav.faq': 'FAQ',
+  'nav.order': 'Order',
+  'set.title': 'Settings',
+  'set.lang': 'Language',
+  'set.theme': 'Theme',
+  'set.light': 'Light',
+  'set.dark': 'Dark',
+
+  'hero.h1': 'The <span>BURN</span><br>tee.',
+  'hero.lead': 'Oversized, black or white, with a red print. Send the form and we’ll email you back to arrange delivery.',
+  'cta': 'Get yours',
+  'alt.heroTee': 'White BURN tee, back: a big red BURN with the definition and a barcode',
+
+  'why.h2': 'What’s on it',
+  'why.n1': '01 — Back',
+  'why.h1': 'One big BURN',
+  'why.p1': 'BURN across the whole back, with the definition “[n] the act of flying too close to the sun.” and a barcode underneath.',
+  'why.n2': '02 — Front',
+  'why.h2b': 'The logo on the chest',
+  'why.p2': 'The BURN graffiti logo, small, in red.',
+  'why.n3': '03 — Colour',
+  'why.h3': 'Black or white',
+  'why.p3': 'Same design, two colours. The print is red on both. Oversized fit.',
+
+  'view.back': 'Back',
+  'view.front': 'Front',
+  'tee.eyebrow': 'The tee',
+  'tee.lead': 'Oversized tee in black or white with a red print. The BURN logo on the chest, and a big BURN on the back with the definition and a barcode underneath.',
+  'c.black': 'Black',
+  'c.white': 'White',
+  'spec.piece': 'Piece',
+  'spec.colour': 'Colour',
+  'spec.sizes': 'Sizes',
+  'spec.order': 'Ordering',
+  'spec.orderV': 'Form, reply by email',
+
+  'how.eyebrow': 'How it works',
+  'how.h2': 'Three steps',
+  'how.s1': 'Fill in the form',
+  'how.p1': 'Pick colour, size and how many, and leave your email.',
+  'how.s2': 'We reply',
+  'how.p2': 'Your order comes straight to us. We email you to confirm it.',
+  'how.s3': 'We arrange delivery',
+  'how.p3': 'We sort it out by email: when and where you get it.',
+
+  'proof.eyebrow': 'From our parties',
+  'proof.h2': 'BURN',
+  'proof.lead': 'A Y2K / hip-hop street party in Thessaloniki. The tee came out of it.',
+  'proof.krou': 'Evosmos, Thessaloniki',
+  'proof.next': 'Next',
+  'proof.ig': 'News, events and drops go up there first.',
+  'proof.igLink': 'See the profile →',
+
+  'order.eyebrow': 'Order',
+  'order.h2': 'Pick your side.<br>Get yours.',
+  'order.lead': 'The form comes straight to us by email. We reply to confirm and to arrange delivery. No payment here.',
+  'order.price': 'Price: announced soon',
+  'order.picked': 'Selected',
+  'alt.black': 'Black BURN tee, back',
+  'alt.white': 'White BURN tee, back',
+  'f.colour': 'Colour',
+  'f.size': 'Size',
+  'f.qty': 'Quantity',
+  'f.name': 'Full name',
+  'f.phone': 'Phone',
+  'f.ig': 'Instagram (optional)',
+  'f.notes': 'Notes (optional)',
+  'f.notesPh': 'e.g. one black L and one white M',
+  'f.submit': 'Send order',
+  'f.fine': 'Your details are used only for this order. You’ll also get an automatic email confirming we received it.',
+
+  'faq.eyebrow': 'FAQ',
+  'faq.h2': 'Before you order',
+  'faq.q1': 'How much is it?',
+  'faq.a1': 'The price will be announced soon on Instagram (@burnpty). You can already send the form: we’ll tell you the price by email before you confirm.',
+  'faq.q2': 'Which sizes are there?',
+  'faq.a2': 'S, M, L, XL and 2XL. The fit is oversized.',
+  'faq.q3': 'How do I get the tee?',
+  'faq.a3': 'After the form we email you and arrange together when and where you pick it up.',
+  'faq.q4': 'Do I pay now?',
+  'faq.a4': 'No. The form doesn’t ask for payment. We sort everything out by email.',
+  'faq.q5': 'Can I order more than one?',
+  'faq.a5': 'Yes. Set the quantity, and if you want different colours or sizes write them in the notes.',
+  'faq.q6': 'I didn’t get a reply. What do I do?',
+  'faq.a6': 'Check your spam folder too. Otherwise send us a message on Instagram, at <a href="https://www.instagram.com/burnpty/" target="_blank" rel="noopener">@burnpty</a>.',
+
+  'foot.next': 'Next'
+};
+
+/* Κείμενα που φτιάχνει το script.js */
+const TXT = {
+  el: {
+    title: 'BURN Tee No. 001 — Μαύρη ή λευκή, κόκκινο τύπωμα | BURN Thessaloniki',
+    colour: { black: 'Μαύρη', white: 'Λευκή' },
+    spec: c => `${c}, κόκκινο τύπωμα`,
+    alt: { back: 'πίσω όψη: BURN με τον ορισμό και barcode', front: 'μπροστινή όψη: λογότυπο BURN στο στήθος' },
+    latest: cap => `Τελευταίο post: «${cap}»`,
+    sending: 'Αποστολή…',
+    needSize: 'Διάλεξε μέγεθος.',
+    needFields: 'Συμπλήρωσε τα πεδία με το *.',
+    ok: 'Η παραγγελία στάλθηκε! Θα σου απαντήσουμε σύντομα στο email σου.',
+    err: 'Κάτι πήγε στραβά με την αποστολή. Δοκίμασε ξανά ή στείλε μας στο Instagram @burnpty.',
+    auto: 'Γεια! Λάβαμε την παραγγελία σου για το BURN Tee. Θα σου απαντήσουμε σύντομα σε αυτό το email για επιβεβαίωση και παράδοση. — BURN (@burnpty)',
+    days: ['Κυριακή', 'Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο']
+  },
+  en: {
+    title: 'BURN Tee No. 001 — Black or white, red print | BURN Thessaloniki',
+    colour: { black: 'Black', white: 'White' },
+    spec: c => `${c}, red print`,
+    alt: { back: 'back: BURN with the definition and a barcode', front: 'front: BURN logo on the chest' },
+    latest: cap => `Latest post: “${cap}”`,
+    sending: 'Sending…',
+    needSize: 'Pick a size.',
+    needFields: 'Fill in the fields marked *.',
+    ok: 'Order sent! We’ll reply to your email soon.',
+    err: 'Something went wrong while sending. Try again or message us on Instagram @burnpty.',
+    auto: 'Hi! We received your BURN Tee order. We’ll reply to this email soon to confirm it and arrange delivery. — BURN (@burnpty)',
+    days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+  }
+};
