@@ -32,6 +32,7 @@ try {
   <div class="wrap">
     <a href="#top" aria-label="BURN"><img class="logo" src="img/logo.png" alt="BURN" width="92" height="40"></a>
     <nav class="nav" aria-label="Menu">
+      <a href="#next">Next session</a>
       <a href="#tee" data-i18n="nav.tee">Η μπλούζα</a>
       <a href="#how" data-i18n="nav.how">Πώς δουλεύει</a>
       <a href="#faq" data-i18n="nav.faq">Ερωτήσεις</a>
@@ -75,6 +76,22 @@ try {
       <div class="hero-img">
         <img src="img/tee-back-white.webp" width="803" height="900" data-i18n-alt="alt.heroTee" alt="Λευκή BURN μπλούζα, πίσω όψη: μεγάλο κόκκινο BURN με τον ορισμό και barcode">
       </div>
+    </div>
+  </section>
+
+  <!-- NEXT SESSION: μεγάλα κινούμενα γράμματα με τοποθεσία, ημερομηνία, ώρα (από το SITE-DATA) -->
+  <section id="next" class="next-session" aria-labelledby="next-title">
+    <div class="wrap next-head">
+      <div>
+        <p class="eyebrow">Next session</p>
+        <h2 id="next-title" class="next-static" data-next="static">dot.skg · Μελενίκου 15 · Κυριακή 13.12.2026 · από 17:00</h2>
+      </div>
+      <a class="btn btn-line" id="next-map" href="https://www.google.com/maps/search/?api=1&query=%CE%9C%CE%B5%CE%BB%CE%B5%CE%BD%CE%AF%CE%BA%CE%BF%CF%85%2015%20%CE%98%CE%B5%CF%83%CF%83%CE%B1%CE%BB%CE%BF%CE%BD%CE%AF%CE%BA%CE%B7" target="_blank" rel="noopener" data-i18n="next.map">Οδηγίες στον χάρτη →</a>
+    </div>
+    <div class="mq" aria-hidden="true">
+      <div class="mq-row r1"><div class="mq-track" data-mq="place"></div></div>
+      <div class="mq-row r2"><div class="mq-track" data-mq="date"></div></div>
+      <div class="mq-row r3"><div class="mq-track" data-mq="time"></div></div>
     </div>
   </section>
 
@@ -298,7 +315,8 @@ const SITE = {
     "address": "Μελενίκου 15",
     "dateLong": "Κυριακή 13.12.2026",
     "dateText": "την Κυριακή 13 Δεκεμβρίου 2026",
-    "dateShort": "13.12.2026"
+    "dateShort": "13.12.2026",
+    "time": "17:00"
   },
   "updates": [
     { "id": "18134312648491640", "date": "2026-11-23", "kind": "Teaser", "caption": "COMING REALLY SOON #skg", "url": "https://www.instagram.com/reel/DgGOesfMhj1/" }

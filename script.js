@@ -68,6 +68,19 @@ function fillEvent() {
     const v = k === 'dateLong' ? eventDateLong() : SITE.event[k];
     if (v) el.textContent = v;
   });
+  // Next session: στατική γραμμή + κινούμενες σειρές
+  const ev = SITE.event, day = eventDateLong();
+  const time = ev.time ? `${T().from} ${ev.time}` : '';
+  document.querySelector('[data-next="static"]').textContent = [ev.venue, ev.address, day, time].filter(Boolean).join(' · ');
+  const caps = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+  const rows = { place: [ev.venue, ev.address], date: [day], time: time ? [time] : [] };
+  document.querySelectorAll('[data-mq]').forEach(track => {
+    const items = rows[track.dataset.mq];
+    if (!items.length) { track.parentElement.hidden = true; return; }
+    const one = items.map(t => `<span>${caps(t).replace(/[&<>]/g, '')}</span><i>✦</i>`).join('');
+    const half = Array(6).fill(one).join('');
+    track.innerHTML = half + half; // δύο ίδια μισά: η κίνηση γυρίζει χωρίς «κόψιμο»
+  });
   const latest = [...SITE.updates].sort((a, b) => b.date.localeCompare(a.date))[0];
   if (latest) document.getElementById('ig-latest').textContent = T().latest(latest.caption);
 }

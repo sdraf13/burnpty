@@ -92,7 +92,8 @@ const EN = {
   'faq.q6': 'I didn’t get a reply. What do I do?',
   'faq.a6': 'Check your spam folder too. Otherwise send us a message on Instagram, at <a href="https://www.instagram.com/burnpty/" target="_blank" rel="noopener">@burnpty</a>.',
 
-  'foot.next': 'Next'
+  'foot.next': 'Next',
+  'next.map': 'Directions on the map →'
 };
 
 /* Κείμενα που φτιάχνει το script.js */
@@ -112,6 +113,7 @@ const TXT = {
     okTitle: 'Η παραγγελία στάλθηκε!',
     again: 'Νέα παραγγελία',
     auto: 'Γεια! Λάβαμε την παραγγελία σου για το BURN Tee. Θα σου απαντήσουμε σύντομα σε αυτό το email για επιβεβαίωση και παράδοση. — BURN (@burnpty)',
+    from: 'από',
     days: ['Κυριακή', 'Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο']
   },
   en: {
@@ -129,6 +131,7 @@ const TXT = {
     okTitle: 'Order sent!',
     again: 'New order',
     auto: 'Hi! We received your BURN Tee order. We’ll reply to this email soon to confirm it and arrange delivery. — BURN (@burnpty)',
+    from: 'from',
     days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
   }
 };
