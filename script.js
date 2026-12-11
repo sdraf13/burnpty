@@ -100,7 +100,7 @@ document.querySelectorAll('[data-color]').forEach(b => b.addEventListener('click
 
 // ---------- 4. Φόρμα παραγγελίας ----------
 /* Πού πάει η παραγγελία. Αν αλλάξουμε υπηρεσία email, αλλάζει μόνο αυτή η γραμμή. */
-const ORDER_ENDPOINT = 'https://formsubmit.co/ajax/sdraf13@gmail.com';
+const ORDER_ENDPOINT = 'https://formsubmit.co/ajax/b8f663f0fc0e0dab29b6f9c9f94a46c2';  // κρυφός κωδικός του sdraf13@gmail.com
 const ORDER_EMAIL = 'sdraf13@gmail.com';
 
 const form = document.getElementById('order-form');
