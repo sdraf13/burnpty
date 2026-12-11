@@ -203,9 +203,9 @@ try {
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
         <fieldset class="sides">
-          <legend class="sr-only" data-i18n="f.colour">Χρώμα</legend>
+          <legend class="side-legend"><span data-i18n="f.colour">Χρώμα</span> <span class="req">*</span></legend>
           <label class="side black">
-            <input type="radio" name="Χρώμα" value="Μαύρη" checked>
+            <input type="radio" name="Χρώμα" value="Μαύρη" checked required>
             <span class="side-card">
               <img src="img/tee-back-black.webp" width="803" height="900" data-i18n-alt="alt.black" alt="Μαύρη BURN μπλούζα, πίσω όψη">
               <span class="side-name" data-i18n="c.black">Μαύρη</span>
@@ -244,12 +244,13 @@ try {
           </div>
           <div class="row">
             <div class="field"><label for="f-phone"><span data-i18n="f.phone">Τηλέφωνο</span> <span class="req">*</span></label><input id="f-phone" name="Τηλέφωνο" type="tel" autocomplete="tel" required></div>
-            <div class="field"><label for="f-ig" data-i18n="f.ig">Instagram (προαιρετικό)</label><input id="f-ig" name="Instagram" type="text" placeholder="@"></div>
+            <div class="field"><label for="f-ig">Instagram <span class="req">*</span></label><input id="f-ig" name="Instagram" type="text" placeholder="@" required></div>
           </div>
 
-          <div class="field"><label for="f-notes" data-i18n="f.notes">Σχόλια (προαιρετικό)</label><textarea id="f-notes" name="Σχόλια" data-i18n-placeholder="f.notesPh" placeholder="π.χ. θέλω μία μαύρη L και μία λευκή M"></textarea></div>
+          <div class="field"><label for="f-notes"><span data-i18n="f.notes">Σχόλια</span> <span class="req">*</span></label><textarea id="f-notes" name="Σχόλια" data-i18n-placeholder="f.notesPh" placeholder="π.χ. θέλω μία μαύρη L και μία λευκή M, ή «καμία παρατήρηση»" required></textarea></div>
 
-          <p class="status" id="status" role="status" aria-live="polite"></p>
+          <p class="req-note"><span class="req">*</span> <span data-i18n="f.reqNote">Όλα τα πεδία είναι υποχρεωτικά.</span></p>
+          <div class="status" id="status" role="status" aria-live="polite"></div>
           <button class="btn btn-red" type="submit" id="submit" data-i18n="f.submit">Στείλε την παραγγελία</button>
           <p class="fine" data-i18n="f.fine">Τα στοιχεία σου χρησιμοποιούνται μόνο για αυτή την παραγγελία. Θα πάρεις κι ένα αυτόματο email ότι τη λάβαμε.</p>
         </div>

@@ -71,9 +71,9 @@ const EN = {
   'f.qty': 'Quantity',
   'f.name': 'Full name',
   'f.phone': 'Phone',
-  'f.ig': 'Instagram (optional)',
-  'f.notes': 'Notes (optional)',
-  'f.notesPh': 'e.g. one black L and one white M',
+  'f.notes': 'Notes',
+  'f.notesPh': 'e.g. one black L and one white M, or “none”',
+  'f.reqNote': 'All fields are required.',
   'f.submit': 'Send order',
   'f.fine': 'Your details are used only for this order. You’ll also get an automatic email confirming we received it.',
 
@@ -107,7 +107,10 @@ const TXT = {
     needSize: 'Διάλεξε μέγεθος.',
     needFields: 'Συμπλήρωσε τα πεδία με το *.',
     ok: 'Η παραγγελία στάλθηκε! Θα σου απαντήσουμε σύντομα στο email σου.',
-    err: 'Κάτι πήγε στραβά με την αποστολή. Δοκίμασε ξανά ή στείλε μας στο Instagram @burnpty.',
+    err: 'Η αυτόματη αποστολή δεν πέρασε. Πάτα το κουμπί από κάτω: ανοίγει το email σου με την παραγγελία έτοιμη, απλώς πάτα «Αποστολή».',
+    mailBtn: 'Στείλε την παραγγελία με email',
+    okTitle: 'Η παραγγελία στάλθηκε!',
+    again: 'Νέα παραγγελία',
     auto: 'Γεια! Λάβαμε την παραγγελία σου για το BURN Tee. Θα σου απαντήσουμε σύντομα σε αυτό το email για επιβεβαίωση και παράδοση. — BURN (@burnpty)',
     days: ['Κυριακή', 'Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο']
   },
@@ -121,7 +124,10 @@ const TXT = {
     needSize: 'Pick a size.',
     needFields: 'Fill in the fields marked *.',
     ok: 'Order sent! We’ll reply to your email soon.',
-    err: 'Something went wrong while sending. Try again or message us on Instagram @burnpty.',
+    err: 'Automatic sending didn’t go through. Tap the button below: it opens your email with the order ready, just press Send.',
+    mailBtn: 'Send the order by email',
+    okTitle: 'Order sent!',
+    again: 'New order',
     auto: 'Hi! We received your BURN Tee order. We’ll reply to this email soon to confirm it and arrange delivery. — BURN (@burnpty)',
     days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
   }

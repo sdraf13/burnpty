@@ -99,10 +99,27 @@ document.querySelectorAll('[data-color]').forEach(b => b.addEventListener('click
 ['img/back-white.jpg', 'img/front-white.jpg', 'img/front.jpg'].forEach(src => { const i = new Image(); i.src = src; });
 
 // ---------- 4. Φόρμα παραγγελίας ----------
+/* Πού πάει η παραγγελία. Αν αλλάξουμε υπηρεσία email, αλλάζει μόνο αυτή η γραμμή. */
+const ORDER_ENDPOINT = 'https://formsubmit.co/ajax/sdraf13@gmail.com';
+const ORDER_EMAIL = 'sdraf13@gmail.com';
+
 const form = document.getElementById('order-form');
 const status = document.getElementById('status');
 const submit = document.getElementById('submit');
+const FIELDS = ['Χρώμα', 'Μέγεθος', 'Ποσότητα', 'Ονοματεπώνυμο', 'email', 'Τηλέφωνο', 'Instagram', 'Σχόλια', 'Γλώσσα'];
 function say(text, kind) { status.textContent = text; status.className = 'status ' + kind; }
+function orderText(d) { return FIELDS.map(k => `${k === 'email' ? 'Email' : k}: ${d[k] || ''}`).join('\n'); }
+function mailtoLink(d, subject) {
+  return `mailto:${ORDER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(orderText(d))}`;
+}
+function showDone() {
+  const box = document.createElement('div');
+  box.className = 'done'; box.setAttribute('role', 'status'); box.tabIndex = -1;
+  box.innerHTML = `<h3>${T().okTitle}</h3><p>${T().ok}</p><button type="button" class="btn btn-line">${T().again}</button>`;
+  box.querySelector('button').addEventListener('click', () => { box.remove(); form.hidden = false; });
+  form.hidden = true; form.after(box); box.focus();
+  box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
@@ -114,22 +131,30 @@ form.addEventListener('submit', async e => {
     return;
   }
   const data = Object.fromEntries(new FormData(form).entries());
-  data._subject = `Νέα παραγγελία BURN Tee — ${data['Ονοματεπώνυμο']} (${data['Χρώμα']} ${data['Μέγεθος']} ×${data['Ποσότητα']})`;
+  const subject = `Νέα παραγγελία BURN Tee — ${data['Ονοματεπώνυμο']} (${data['Χρώμα']} ${data['Μέγεθος']} ×${data['Ποσότητα']})`;
+  data._subject = subject;
   delete data._next;
   submit.disabled = true; submit.textContent = T().sending;
+  const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 15000);
   try {
-    const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-      method: 'POST',
+    const res = await fetch(ORDER_ENDPOINT, {
+      method: 'POST', signal: ctrl.signal,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(data)
     });
     const out = await res.json().catch(() => ({}));
-    if (!res.ok || out.success === 'false' || out.success === false) throw new Error(out.message || 'error');
-    form.reset();
-    say(T().ok, 'ok');
+    if (!res.ok || out.success === 'false' || out.success === false) throw new Error(out.message || res.status);
+    form.reset(); status.className = 'status';
+    showDone();
   } catch (err) {
+    // Η υπηρεσία δεν απάντησε: ανοίγει email με την παραγγελία έτοιμη, για να μη χαθεί
     say(T().err, 'err');
+    const a = document.createElement('a');
+    a.className = 'btn btn-red'; a.href = mailtoLink(data, subject); a.textContent = T().mailBtn;
+    status.append(document.createElement('br'), a);
+    status.scrollIntoView({ behavior: 'smooth', block: 'center' });
   } finally {
+    clearTimeout(timer);
     submit.disabled = false;
     submit.innerHTML = lang === 'en' ? EN['f.submit'] : GR['f.submit'];
   }
